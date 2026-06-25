@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Views - Копировать\**" />
+		<EmbeddedResource Remove="Views - Копировать\**" />
+		<None Remove="Views - Копировать\**" />
+		<Page Remove="Views - Копировать\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Views\" />
+		<Folder Include="Models\" />
+	</ItemGroup>
+
+</Project>

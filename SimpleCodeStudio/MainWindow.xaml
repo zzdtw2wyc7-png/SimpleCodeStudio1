@@ -1,0 +1,116 @@
+﻿<Window x:Class="SimpleCodeStudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:SimpleCodeStudio.ViewModels"
+        Title="Simple Code Studio" Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:MainViewModel/>
+    </Window.DataContext>
+
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="150"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель инструментов -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+            <Button Content="Запуск (F5)" Command="{Binding RunCommand}" Margin="0,0,5,0" Padding="15,8"/>
+            <Button Content="Сохранить (Ctrl+S)" Command="{Binding SaveCommand}" Margin="0,0,5,0" Padding="15,8"/>
+            <Button Content="Тема" Command="{Binding ToggleThemeCommand}" Padding="15,8"/>
+
+            <TextBlock Text="   Простой редактор кода" VerticalAlignment="Center" Margin="20,0,0,0" FontSize="14" FontWeight="Bold"/>
+        </StackPanel>
+
+        <!-- Основная область -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Редактор -->
+            <Grid Grid.Column="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="40"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Нумерация строк -->
+                <TextBox Grid.Column="0" 
+                         Text="1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;10&#10;11&#10;12&#10;13&#10;14&#10;15&#10;16&#10;17&#10;18&#10;19&#10;20&#10;21&#10;22&#10;23&#10;24&#10;25" 
+                         IsReadOnly="True" 
+                         TextAlignment="Right" 
+                         FontFamily="Consolas" FontSize="14" Padding="5"
+                         Background="#F0F0F0" Foreground="#666666"
+                         VerticalScrollBarVisibility="Hidden"
+                         BorderThickness="0"/>
+
+                <!-- Редактор кода -->
+                <TextBox Grid.Column="1" 
+                         Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" 
+                         AcceptsReturn="True" AcceptsTab="True" 
+                         FontFamily="Consolas" FontSize="14" 
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Auto"
+                         Padding="5,5,10,5"
+                         TextWrapping="Wrap"
+                         KeyDown="Editor_KeyDown"
+                         x:Name="CodeEditor"/>
+            </Grid>
+
+            <!-- Правая панель -->
+            <Grid Grid.Column="1" Margin="5,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Переменные -->
+                <GroupBox Header="Переменные" Grid.Row="0" Margin="0,0,0,3">
+                    <ListView ItemsSource="{Binding Variables}" 
+                              ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Header="Имя" Width="80" DisplayMemberBinding="{Binding Name}"/>
+                                <GridViewColumn Header="Значение" Width="100" DisplayMemberBinding="{Binding Value}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </GroupBox>
+
+                <!-- Стек вызовов -->
+                <GroupBox Header="Стек вызовов" Grid.Row="1" Margin="0,3,0,0">
+                    <ListBox ItemsSource="{Binding CallStack}" FontFamily="Consolas" FontSize="13"/>
+                </GroupBox>
+            </Grid>
+        </Grid>
+
+        <!-- Нижняя панель -->
+        <Grid Grid.Row="2" Margin="0,5,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="320"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Вывод -->
+            <GroupBox Header="📤 Вывод" Grid.Column="0" Margin="0,0,5,0">
+                <TextBox Text="{Binding Output}" 
+                         IsReadOnly="True" 
+                         FontFamily="Consolas" FontSize="13"
+                         VerticalScrollBarVisibility="Auto"
+                         Background="#F8F8F8"
+                         Padding="5"/>
+            </GroupBox>
+
+            <!-- Инспектор функций -->
+            <GroupBox Header="🔍 Объявленные функции" Grid.Column="1" Margin="5,0,0,0">
+                <ListBox ItemsSource="{Binding Functions}" DisplayMemberPath="Name" 
+                         FontFamily="Consolas" FontSize="13"/>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
